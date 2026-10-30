@@ -1,0 +1,63 @@
+.withdrawn,
+.history {
+    min-height: 0;
+    max-height: 85vh;
+    padding: 16px;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.withdrawn {
+    display: flex;
+    flex-direction: column;
+}
+
+.withdrawn :global(.app-table-wrapper) {
+    max-height: calc(100% - 88px);
+}
+
+.withdrawn :global(.app-table-wrapper) th:first-child {
+    width: 48px;
+}
+
+.withdrawn :global(.app-table-wrapper) th:last-child {
+    width: 80px;
+}
+
+.history :global(.app-title) {
+    font-size: 18px;
+}
+
+.historyTableWrapper{
+
+}
+.searchField {
+
+    border-top: 1px solid rgb(226 232 240 / 100%);
+    margin-top: auto;
+}
+
+.dateSearch {
+    display: flex;
+    width: 100%;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.dateSearch input {
+    width: 50px;
+    flex: 1;
+    text-align: center;
+}
+
+.caption {
+    font-weight: 800;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.searchBtn {
+    width: 100%;
+}

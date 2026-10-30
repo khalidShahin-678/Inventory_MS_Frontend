@@ -1,0 +1,23 @@
+.createItem {
+    grid-column: span 2;
+    width: 50%;
+    margin: 0 auto;
+}
+
+.formWrapper {
+    display: flex;
+    flex-direction: column;
+    width: 80%;
+    height: 85%;
+    margin: 0 auto;
+    gap: 16px;
+}
+
+.formWrapper input ,
+.formWrapper select {
+    padding: 8px 12px;
+}
+
+.formWrapper button {
+    margin-top: auto;
+}

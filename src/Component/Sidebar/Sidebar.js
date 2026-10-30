@@ -3,9 +3,6 @@ import Title_Logo from '../Assests/boxes.svg'
 import Items_Logo from '../Assests/box.svg'
 import Withdraw_Logo from '../Assests/transaction.svg'
 import Add_Logo from '../Assests/add-icon.svg'
-// Style sheet
-import Styles from './Sidebar.module.css'
-
 // Component
 const Sidebar = ({ activeTab, setActiveTab }) => {
 
@@ -28,16 +25,16 @@ const Sidebar = ({ activeTab, setActiveTab }) => {
     ]
     // 
     return (
-        <div id={Styles.sidebar}>
+        <div className="app-sidebar">
 
-            <div id={Styles.sidebar_title}>
+            <div className="app-sidebar__title">
                 <img src={Title_Logo} />
                 <p>المخزن</p>
             </div>
 
-            <ul id={Styles.sidebar_list}>
+            <ul className="app-sidebar__list">
                 {sidebarList.map((item) => {
-                    const styleClass = (item.pageName === activeTab) ? [Styles.sidebar_list_item, Styles.active].join(' ') : Styles.sidebar_list_item;
+                    const styleClass = (item.pageName === activeTab) ? 'app-sidebar__item app-sidebar__item--active' : 'app-sidebar__item';
                     return (
                         <li className={styleClass} onClick={() => setActiveTab(item.pageName)}>
                             <img src={item.imgSrc} />

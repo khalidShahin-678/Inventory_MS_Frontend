@@ -1,0 +1,6 @@
+#content {
+    display: grid;
+    min-width: 1024px;
+    min-height: 100vh;
+    grid-template-columns: 240px minmax(0, 1fr);
+}

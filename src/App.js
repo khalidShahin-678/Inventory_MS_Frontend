@@ -1,7 +1,13 @@
 import { useState } from "react"
 import { Sidebar } from "./Component"
-import Styles from './App.module.css';
-import ItemsPage from "./Pages/ItemsPage/ItemsPage";
+// Styles
+import Styles from './Styles/App.module.css';
+import './Styles/Global.css';
+
+// Pages
+import Items from "./Pages/Items/Items";
+import Withdraw from "./Pages/Withdraw/Withdraw";
+import Add from "./Pages/Add/Add";
 
 const App = () => {
     const [activeTab, setActiveTab] = useState('itemsPage');
@@ -10,8 +16,13 @@ const App = () => {
         <div id={Styles.content}>
             <Sidebar activeTab={activeTab} setActiveTab={setActiveTab}></Sidebar>
 
-            {activeTab === 'itemsPage' && <ItemsPage></ItemsPage>}
+            {activeTab === 'itemsPage' && <Items></Items>}
+            {activeTab === 'withdrawPage' && <Withdraw></Withdraw>}
+            {activeTab === 'addPage' && <Add></Add>}
         </div>
+
+
+
     )
 }
 

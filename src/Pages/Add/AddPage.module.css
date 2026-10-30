@@ -1,0 +1,57 @@
+.addedItems,
+.findItem {
+    min-height: 0;
+    padding: 16px;
+    overflow: hidden;
+}
+
+.addedItems {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 120px);
+}
+
+.addedItems :global(.app-table-wrapper) {
+    min-height: 0;
+    flex: 1 1 0;
+    overflow-y: auto;
+}
+
+.addedItems table th:last-child {
+    width: 20%;
+}
+
+.findItem {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 120px);
+}
+
+.searchBar {
+    margin-bottom: 16px;
+}
+
+.searchBar input {
+    width: 100%;
+    height: 46px;
+    padding: 8px 12px;
+}
+
+.findItem :global(.app-table-wrapper) {
+    min-height: 0;
+    flex: 1 1 0;
+    overflow-y: auto;
+}
+
+.findItem :global(.app-table-wrapper) td:last-child {
+    width: 10%;
+}
+
+.findItem :global(.app-table-wrapper) td:last-child button {
+    width: 36px;
+    min-height: 36px;
+    margin: 0 auto;
+    padding: 0;
+    font-size: 24px;
+    line-height: 1;
+}

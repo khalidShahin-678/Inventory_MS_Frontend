@@ -1,0 +1,71 @@
+.items {
+    min-height: 0;
+    padding: 16px;
+    overflow: hidden;
+}
+
+.items table th:first-child{
+    width: 60px;
+}
+
+.items table th:nth-child(3),
+.items table th:nth-child(4),
+.items table th:nth-child(5){
+    width: 10%;
+}
+
+.searchBar {
+    display: flex;
+    width: 100%;
+    height: 46px;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.searchBar input {
+    flex: 5;
+    padding: 8px 12px;
+}
+
+.searchBar select {
+    flex: 1;
+    padding: 8px;
+}
+
+.itemInfo {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: 16px;
+}
+
+.itemInfoForm {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    flex-direction: column;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.actions button:first-child {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+}
+
+.actions button:first-child img {
+    width: 28px;
+    height: 28px;
+}
+
+.actions button:last-child {
+    flex: 2;
+}
+
+
