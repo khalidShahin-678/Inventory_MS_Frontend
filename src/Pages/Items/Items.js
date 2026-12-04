@@ -1,9 +1,9 @@
-import CreateItemPage from './CreateItemPage';
-import ItemsPage from './ItemsPage';
+import CreateItemPage from './CreateItemPage.js';
+import ItemsPage from './ItemsPage.js';
 import { useState } from 'react';
 
 function Items() {
-
+    console.log("khalid".toUpperCase())
     const [activeTab, setActiveTab] = useState('itemsPage');
     const tabs = [
         { tabName: "itemsPage", title: "الاصناف" },
@@ -18,7 +18,7 @@ function Items() {
                 {tabs.map((tab) => {
                     const isActive = tab.tabName === activeTab;
                     return (
-                        <p className={isActive ? "app-tabs__tab app-tabs__tab--active" : "app-tabs__tab"} onClick={() => setActiveTab(tab.tabName)}>{tab.title}</p>
+                        <p key={tab.tabName} className={isActive ? "app-tabs__tab app-tabs__tab--active" : "app-tabs__tab"} onClick={() => setActiveTab(tab.tabName)}>{tab.title}</p>
                     )
                 })}
             </div>

@@ -3,22 +3,23 @@ import Title_Logo from '../Assests/boxes.svg'
 import Items_Logo from '../Assests/box.svg'
 import Withdraw_Logo from '../Assests/transaction.svg'
 import Add_Logo from '../Assests/add-icon.svg'
-// Component
-const Sidebar = ({ activeTab, setActiveTab }) => {
+
+import './Sidebar.css'
+const Sidebar = ({ activeSection, setActiveSection }) => {
 
     const sidebarList = [
         {
-            pageName: 'itemsPage',
+            pageName: 'items',
             imgSrc: Items_Logo,
             title: 'الاصناف'
         },
         {
-            pageName: 'withdrawPage',
+            pageName: 'withdraw',
             imgSrc: Withdraw_Logo,
             title: 'سحب'
         },
         {
-            pageName: 'addPage',
+            pageName: 'add',
             imgSrc: Add_Logo,
             title: 'اضافة'
         }
@@ -34,9 +35,9 @@ const Sidebar = ({ activeTab, setActiveTab }) => {
 
             <ul className="app-sidebar__list">
                 {sidebarList.map((item) => {
-                    const styleClass = (item.pageName === activeTab) ? 'app-sidebar__item app-sidebar__item--active' : 'app-sidebar__item';
+                    const styleClass = (item.pageName === activeSection) ? 'app-sidebar__item app-sidebar__item--active' : 'app-sidebar__item';
                     return (
-                        <li className={styleClass} onClick={() => setActiveTab(item.pageName)}>
+                        <li key={item.title} className={styleClass} onClick={() => setActiveSection(item.pageName)}>
                             <img src={item.imgSrc} />
                             <p>{item.title}</p>
                         </li>

@@ -2,7 +2,66 @@
 import ItemsPageStyle from './ItemsPage.module.css';
 
 import rollbackIcon from '../Assets/rollback-icon.svg'
+
+import { getItems, getItemById, getItemByBarcode, getItemsByName } from '../../api/itemApi.js';
+
+import { useEffect, useState } from 'react';
+
 function ItemsPage() {
+    const [items, setItems] = useState([]);
+    const [searchName, setSearchName] = useState('');
+    const [categoryFilter, setCategoryFilter] = useState('TAB');
+    const [searchBy, setSearchBy] = useState('name');
+    const [loading, setLoading] = useState(false);
+
+
+
+    const handleSearch = async () => {
+        try {
+            // Send the Request 
+            let response; // there we will receive the response
+
+            if (searchName.trim().length == 0) {
+                response = await getItems();
+            }
+            else {
+                if (searchBy == 'name') {
+                    response = await getItemsByName(searchName.trim());
+                }
+                else if (searchBy == 'barcode') {
+                    response = await getItemByBarcode(searchName.trim());
+                }
+            }
+
+            // Validate the response status
+            if (response.status == 200) {
+                setItems(response.data);
+            }
+        }
+        catch (error) {
+            if (error.status == 404) {
+                setItems([]);
+            }
+            else if (error.status == 500) {
+                alert("خطأ داخل في السيرفر");
+            }
+            else {
+                alert("السيرفر لا يعمل");
+            }
+
+        }
+
+
+
+    }
+
+    const handleKeydown = (e) => {
+        if (e.key == "Enter") {
+            handleSearch();
+        }
+    };
+
+
     return (
         <>
             <div className={`${ItemsPageStyle.items} app-card`}>
@@ -10,21 +69,22 @@ function ItemsPage() {
                 <div className="app-title">الاصناف</div>
                 {/* SEARCH */}
                 <div className={ItemsPageStyle.searchBar}>
-                    <input type='text' className="app-control" placeholder='ابحث ...' />
+                    <input type='text' className="app-control" placeholder='ابحث ...' value={searchName} onChange={(e) => setSearchName(e.target.value)} onKeyDown={(e) => handleKeydown(e)} />
 
-                    <select id='filter' className="app-control">
+                    <select id='filter' className="app-control" value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} >
                         <option value={'ALL'}>الكل</option>
                         <option value={'TAB'}>اقراص</option>
                         <option value={'SYRUP'}>شراب</option>
                         <option value={'CREAM'}>كريم</option>
                         <option value={'VIAL'}>حقن</option>
                         <option value={'SUPP'}>لبوس</option>
+                        <option value={'GENERAL'}>عام</option>
                     </select>
 
 
-                    <select id='searchBy' className="app-control">
-                        <option>الاسم</option>
-                        <option>الكود</option>
+                    <select id='searchBy' className="app-control" value={searchBy} onChange={(e) => setSearchBy(e.target.value)}>
+                        <option value={'name'}>الاسم</option>
+                        <option value={'barcode'}>الباركود</option>
                     </select>
                 </div>
                 {/* ITEMS TABLE */}
@@ -40,20 +100,21 @@ function ItemsPage() {
                             </tr>
                         </thead>
                         <tbody>
-                            <tr className="selected">
-                                <td>1000</td>
-                                <td>congestal tabs</td>
-                                <td>34</td>
-                                <td>اقراص</td>
-                                <td>تعديل</td>
-                            </tr>
-                            <tr>
-                                <td>1000</td>
-                                <td>congestal tabs</td>
-                                <td>34</td>
-                                <td>اقراص</td>
-                                <td>تعديل</td>
-                            </tr>
+                            {items.length > 0 &&
+                                items.map((item) => {
+                                    if (categoryFilter == "ALL" || item.category == categoryFilter) {
+                                        return (
+                                            <tr key={item.id}>
+                                                <td>{item.id}</td>
+                                                <td>{item.enName}</td>
+                                                <td>{item.quantity}</td>
+                                                <td>{item.category}</td>
+                                                <td></td>
+                                            </tr>
+                                        );
+                                    }
+                                })
+                            }
                         </tbody>
                     </table>
                 </div>
@@ -88,6 +149,7 @@ function ItemsPage() {
                             <option value={'CREAM'}>كريم</option>
                             <option value={'VIAL'}>حقن</option>
                             <option value={'SUPP'}>لبوس</option>
+                            <option value={'GENERAL'}>عام</option>
                         </select>
                     </div>
 

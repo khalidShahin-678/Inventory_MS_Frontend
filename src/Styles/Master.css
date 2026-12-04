@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&display=swap');
+
+:root {
+    --color-page: #f5f7fb;
+    --color-surface: #fff;
+    --color-border: #e2e8f0;
+    --color-border-strong: #cbd5e1;
+    --color-text: #1e293b;
+    --color-text-muted: #475569;
+    --color-primary: #2563eb;
+    --color-primary-dark: #244fa7;
+    --color-row-hover: #e8efff;
+    --color-row-alt: #f8fafc;
+    --radius-card: 8px;
+    --shadow-card: 0 2px 8px rgb(15 23 42 / 5%);
+}
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    direction: rtl;
+    font-family: "Cairo", sans-serif;
+}
+
+html,
+body {
+    min-width: 1024px;
+    min-height: 100%;
+    background-color: var(--color-page);
+    color: var(--color-text);
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    border: 0;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+
+/* Page style */
+
+.app-content {
+    display: grid;
+    min-width: 0;
+    min-height: 100vh;
+    grid-template-columns: minmax(240px, 260px) minmax(0, 4fr);
+    grid-template-rows: 80px minmax(0, 1fr);
+    gap: 20px;
+    background-color: var(--color-page);
+}
+
+.app-page {
+    grid-column: 2/3;
+    grid-row: 2/3;
+    height: 100%;
+}
+
+.app-control {
+    min-width: 0;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 5px;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+}
+
+.app-control:focus {
+    border-color: var(--color-primary);
+    outline: 2px solid rgb(37 99 235 / 15%);
+    outline-offset: 0;
+}
+
+.app-button {
+    min-height: 42px;
+    padding: 8px 16px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.app-button:hover {
+    transform: translateY(-1px);
+}
+
+.app-button--primary {
+    background-color: var(--color-primary-dark);
+}
+
+.app-button--primary:hover {
+    background-color: #1d428f;
+}
+
+.app-button--warning {
+    background-color: #f59e0b;
+}
+
+.app-button--warning:hover {
+    background-color: #d97706;
+}
+
+.notfound {
+    font-size: 40px;
+    text-align: center;
+}

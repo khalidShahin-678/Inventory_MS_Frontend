@@ -19,5 +19,11 @@
 }
 
 .formWrapper button {
-    margin-top: auto;
+    margin-top: auto;   
 }
+.formWrapper form {
+    display: flex;
+    flex-direction: row;
+    min-height: 200%;
+}
+
